@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact ordinary-GH contraction for finite ultrametrics"
+  description: >-
+    A Lean proof that the nonempty Hausdorff hyperspace operation strictly
+    contracts the ordinary Gromov--Hausdorff distance for an explicit pair of
+    finite ultrametric spaces: the exact doubled distance drops from 3 to 2.
+  authors:
+    - "Yoshito Ishiki"
+  license: "MIT"
+  responsible_maintainers:
+    - "Yoshito Ishiki"
+
+classification:
+  arxiv: ["math.MG", "math.GN"]
+  msc2020: ["54E35", "54B20"]
+
+sources:
+  - title: "AI-Assisted Research Report: Finite Hausdorff Hyperspaces and Gromov--Hausdorff Geometry"
+    authors:
+      - "Yoshito Ishiki"
+    id: "doi:10.5281/zenodo.21913552"
+    type: "research report"
+    location: "https://doi.org/10.5281/zenodo.21913552"
+    relationship: "formalizes"
+    note: >-
+      This submission formalizes Theorem 5.1, Exact ordinary-GH contraction,
+      on page 12 of version 1.0. The public report page is
+      https://yoshito-ishiki-math.github.io/ai-research-reports.html.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The exact symmetric finite-ultrametric example of source component sizes
+    (2,2,2), target component sizes (1,1,3), internal distances 2 and 3, and
+    common cross-component distance 10 is formalized. Both exact minimum
+    correspondence distortions and their strict inequality are proved. The
+    later strongly rigid perturbation and the report's other theorems are not
+    formalized here. The doubled GH value is represented through the standard
+    finite-space correspondence formula, and the two Hausdorff hyperspaces are
+    represented by explicit nonempty-subset bitmasks with their support-block
+    distance formulas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Theorem41.exact_ordinary_gh_contraction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI-authored Lean definitions and proofs, checked with the pinned Lean
+        kernel and Mathlib; finite upper-bound certificates use ordinary
+        kernel-reduced decide, while general lower bounds use explicit
+        correspondence arguments, omega, and finite-cardinality lemmas.
+      cost:
+        wall_time: "approximately one interactive coding session"
+        spend_usd: "subscription-based; not tracked"
+        hardware: "local Apple silicon Mac"
+      prompting_notes: >-
+        The owner requested a Lean formalization of the published theorem and
+        directed the provenance and Palomar preparation. The agent inspected
+        the public statement and proof, implemented the formal model, repaired
+        build failures, and ran the recorded checks.
+  spend_usd: "subscription-based; not tracked"
+  notes: >-
+    Yoshito Ishiki selected the theorem and publication record. OpenAI Codex
+    produced the Lean development and performed a non-independent alignment
+    audit. No external solver or native_decide proof oracle is used.
+
+fidelity:
+  divergences: >-
+    The source states ordinary Gromov--Hausdorff distances for finite metric
+    spaces. The Lean statement uses the equivalent finite correspondence
+    characterization as ExactDoubledGH and integer-valued concrete metrics.
+    It directly defines the concrete hyperspace distances by the support-block
+    formulas established in the source, rather than developing the ambient
+    compact-metric-space quotient or a general Hausdorff hyperspace API. Empty
+    subsets are excluded on both sides, exactly as in the source convention.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "OpenAI Codex"
+  notes: >-
+    The same agent that generated the proof compared every concrete component,
+    distance, subset count, support block, upper correspondence, lower-bound
+    argument, and conclusion with the public report. The Lean theorem was not
+    independently reviewed by a human or a second formalizer before this
+    snapshot.
+
+alignment:
+  namespace: "Theorem41"
+  statements:
+    - source: "Ishiki 2026, version 1.0, Theorem 5.1, page 12"
+      lean: "Theorem41.exact_ordinary_gh_contraction"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The first conjunct proves exact base distortion 3, the second proves
+        exact nonempty-hyperspace distortion 2, and the final conjunct records
+        strict contraction. ExactDoubledGH is the doubled finite GH distance
+        via the standard correspondence formula.
+
+acknowledgements: >-
+  Built with Lean 4 and Mathlib. The mathematical report was developed with
+  assistance from OpenAI Codex; Yoshito Ishiki is responsible for its contents
+  and directed this formalization.

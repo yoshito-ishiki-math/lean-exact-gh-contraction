@@ -1,0 +1,7 @@
+/.lake
+/.uv-cache
+/.DS_Store
+*.olean
+*.ilean
+*.c
+*.o
